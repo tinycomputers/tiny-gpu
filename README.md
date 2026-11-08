@@ -7,6 +7,20 @@
 [![Code Style: Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![Tests](https://img.shields.io/github/actions/workflow/status/tinycomputers/tiny-gpu/ci.yml?label=tests)](https://github.com/tinycomputers/tiny-gpu/actions)
 
+<p align="center">
+  <a href="media/tinygpu-promo.mp4">
+    <img src="media/tinygpu-teaser.gif" alt="TinyGPU teaser: threads sorting memory, with live register and memory heatmaps" width="880">
+  </a>
+</p>
+
+<p align="center">
+  <b>See threads, registers and memory execute in lockstep.</b><br>
+  <a href="media/tinygpu-promo.mp4">▶ Full 72-second intro</a> &nbsp;·&nbsp;
+  <a href="#-quickstart">⚡ Quickstart</a> &nbsp;·&nbsp;
+  <a href="#-assembly-reference-mini-isa">🧠 ISA reference</a> &nbsp;·&nbsp;
+  <a href="https://tiny-compiler.vercel.app">🧩 TinyCompiler</a>
+</p>
+
 TinyGPU is a **tiny educational GPU simulator** - inspired by [Tiny8](https://github.com/sql-hkr/tiny8), designed to demonstrate how GPUs execute code in parallel. It models a small **SIMT (Single Instruction, Multiple Threads)** system with per-thread registers, global memory, synchronization barriers, branching, and a minimal GPU-like instruction set.
 
 > 🎓 *Built for learning and visualization - see how threads, registers, and memory interact across cycles!*
@@ -16,6 +30,33 @@ TinyGPU is a **tiny educational GPU simulator** - inspired by [Tiny8](https://gi
 | Odd-Even Sort | Reduction |
 |---------------|------------|
 | ![Odd-Even Sort](src/outputs/run_odd_even_sort/run_odd_even_sort_20251026-212558.gif) | ![Reduction](src/outputs/run_reduce_sum/run_reduce_sum_20251026-212712.gif) |
+
+---
+
+## 🎬 Watch the Intro
+
+A 72-second video with voiceover: the SIMT model, a real kernel running on the simulator, the heatmaps, and the GIF export.
+
+<p align="center">
+  <a href="media/tinygpu-promo.mp4">
+    <img src="media/tinygpu-poster.jpg" alt="Play the TinyGPU intro video" width="720">
+  </a>
+</p>
+
+| Time | Scene | What you see |
+|:----:|-------|--------------|
+| 0:00 | **The hook** | A thread field ripples while the question lands: *what is your GPU really doing?* |
+| 0:07 | **Meet TinyGPU** | The logo, and what this educational simulator is for |
+| 0:15 | **Code → SIMT** | The odd-even sort kernel, with threads stepping through it together |
+| 0:28 | **Watch it run** | Real simulator output: registers, memory and program counter as heatmaps |
+| 0:38 | **The result** | The sorted memory, shown cell by cell |
+| 0:47 | **Kernels** | Vector add, parallel reduction, shared-memory sums, and GIF export |
+| 0:59 | **Try it** | Install it and run your first kernel |
+
+<p>
+  <a href="media/tinygpu-promo.mp4"><b>▶ Open the full video (MP4, 1080p)</b></a> ·
+  Source: <a href="promo/"><code>promo/</code></a> (Remotion + TypeScript)
+</p>
 
 ---
 
@@ -146,7 +187,15 @@ python -m examples.run_sync_test
 │  └─ workflows/
 │     └─ ci.yml
 ├─ docs/
-│  └─ index.md
+│  └─ index.html          # docs site
+├─ media/                 # README showcase: intro video, teaser GIF, poster
+│  ├─ tinygpu-promo.mp4
+│  ├─ tinygpu-teaser.gif
+│  └─ tinygpu-poster.jpg
+├─ promo/                 # Remotion source for the intro video
+│  ├─ public/             # voiceover, music, SFX, grain
+│  ├─ scripts/            # voiceover, music and simulator-data generators
+│  └─ src/                # scenes, theme, timeline
 ├─ examples/
 │  ├─ odd_even_sort_tmp.tgpu
 │  ├─ odd_even_sort.tgpu

@@ -1,0 +1,4 @@
+node_modules
+out
+scripts/_tmp.tgpu
+scripts/__pycache__

@@ -1,0 +1,624 @@
+{
+ "s1": {
+  "text": "Ever wondered what a GPU is really doing? Thousands of threads run at once.",
+  "duration": 6.288,
+  "words": [
+   {
+    "text": "Ever",
+    "start": 0.106375,
+    "end": 0.319125
+   },
+   {
+    "text": "wondered",
+    "start": 0.332458,
+    "end": 0.664916
+   },
+   {
+    "text": "what",
+    "start": 0.678208,
+    "end": 0.797874
+   },
+   {
+    "text": "a",
+    "start": 0.811166,
+    "end": 0.864374
+   },
+   {
+    "text": "GPU",
+    "start": 0.877666,
+    "end": 1.542541
+   },
+   {
+    "text": "is",
+    "start": 1.66225,
+    "end": 1.795208
+   },
+   {
+    "text": "really",
+    "start": 1.8085,
+    "end": 2.034583
+   },
+   {
+    "text": "doing",
+    "start": 2.047875,
+    "end": 2.393625
+   },
+   {
+    "text": "Thousands",
+    "start": 3.6669579999999997,
+    "end": 4.065874
+   },
+   {
+    "text": "of",
+    "start": 4.0792079999999995,
+    "end": 4.158999
+   },
+   {
+    "text": "threads",
+    "start": 4.1722909999999995,
+    "end": 4.584541
+   },
+   {
+    "text": "run",
+    "start": 4.597833,
+    "end": 4.7972909999999995
+   },
+   {
+    "text": "at",
+    "start": 4.810582999999999,
+    "end": 4.916957999999999
+   },
+   {
+    "text": "once",
+    "start": 4.9302909999999995,
+    "end": 5.435624
+   }
+  ]
+ },
+ "s2": {
+  "text": "Meet TinyGPU. It's a tiny, educational GPU simulator, written entirely in Python.",
+  "duration": 8.304,
+  "words": [
+   {
+    "text": "Meet",
+    "start": 0.106375,
+    "end": 0.398916
+   },
+   {
+    "text": "TinyGPU",
+    "start": 0.41225,
+    "end": 1.422875
+   },
+   {
+    "text": "It's",
+    "start": 2.4303749999999997,
+    "end": 2.5633329999999996
+   },
+   {
+    "text": "a",
+    "start": 2.576666,
+    "end": 2.643166
+   },
+   {
+    "text": "tiny",
+    "start": 2.6564579999999998,
+    "end": 3.201666
+   },
+   {
+    "text": "educational",
+    "start": 3.441041,
+    "end": 4.105916
+   },
+   {
+    "text": "GPU",
+    "start": 4.1192079999999995,
+    "end": 4.611249
+   },
+   {
+    "text": "simulator",
+    "start": 4.624541,
+    "end": 5.276123999999999
+   },
+   {
+    "text": "written",
+    "start": 5.906375,
+    "end": 6.105833
+   },
+   {
+    "text": "entirely",
+    "start": 6.119166,
+    "end": 6.744166
+   },
+   {
+    "text": "in",
+    "start": 6.757458,
+    "end": 6.837249
+   },
+   {
+    "text": "Python",
+    "start": 6.850541,
+    "end": 7.448957
+   }
+  ]
+ },
+ "s3": {
+  "text": "Write your kernel in simple assembly. Set, add, load, store, branch, sync. Every thread runs the same program, each with its own registers.",
+  "duration": 12.768,
+  "words": [
+   {
+    "text": "Write",
+    "start": 0.106375,
+    "end": 0.27925
+   },
+   {
+    "text": "your",
+    "start": 0.292541,
+    "end": 0.438832
+   },
+   {
+    "text": "kernel",
+    "start": 0.452125,
+    "end": 0.90425
+   },
+   {
+    "text": "in",
+    "start": 0.997333,
+    "end": 1.090416
+   },
+   {
+    "text": "simple",
+    "start": 1.103708,
+    "end": 1.515958
+   },
+   {
+    "text": "assembly",
+    "start": 1.52925,
+    "end": 2.074458
+   },
+   {
+    "text": "Set",
+    "start": 2.991666,
+    "end": 3.324124
+   },
+   {
+    "text": "add",
+    "start": 3.736375,
+    "end": 4.095416
+   },
+   {
+    "text": "load",
+    "start": 4.441166,
+    "end": 4.840082
+   },
+   {
+    "text": "store",
+    "start": 5.079458,
+    "end": 5.598083
+   },
+   {
+    "text": "branch",
+    "start": 5.824125,
+    "end": 6.236375
+   },
+   {
+    "text": "sync",
+    "start": 6.356040999999999,
+    "end": 6.794874
+   },
+   {
+    "text": "Every",
+    "start": 7.748375,
+    "end": 7.98775
+   },
+   {
+    "text": "thread",
+    "start": 8.001041,
+    "end": 8.479749
+   },
+   {
+    "text": "runs",
+    "start": 8.665916000000001,
+    "end": 8.931874
+   },
+   {
+    "text": "the",
+    "start": 8.945208000000001,
+    "end": 9.051583
+   },
+   {
+    "text": "same",
+    "start": 9.064875,
+    "end": 9.330833
+   },
+   {
+    "text": "program",
+    "start": 9.344125,
+    "end": 9.849458
+   },
+   {
+    "text": "each",
+    "start": 10.480375,
+    "end": 10.666541
+   },
+   {
+    "text": "with",
+    "start": 10.679833,
+    "end": 10.839416
+   },
+   {
+    "text": "its",
+    "start": 10.852708,
+    "end": 10.998999000000001
+   },
+   {
+    "text": "own",
+    "start": 11.012291000000001,
+    "end": 11.185166
+   },
+   {
+    "text": "registers",
+    "start": 11.198458,
+    "end": 11.916541
+   }
+  ]
+ },
+ "s4": {
+  "text": "Then press run, and watch it think. Registers, memory, and program counters, cycle by cycle, as live heatmaps.",
+  "duration": 9.96,
+  "words": [
+   {
+    "text": "Then",
+    "start": 0.119666,
+    "end": 0.265957
+   },
+   {
+    "text": "press",
+    "start": 0.27925,
+    "end": 0.598416
+   },
+   {
+    "text": "run",
+    "start": 0.611708,
+    "end": 0.957458
+   },
+   {
+    "text": "and",
+    "start": 1.356375,
+    "end": 1.436166
+   },
+   {
+    "text": "watch",
+    "start": 1.449458,
+    "end": 1.715416
+   },
+   {
+    "text": "it",
+    "start": 1.728708,
+    "end": 1.821791
+   },
+   {
+    "text": "think",
+    "start": 1.835125,
+    "end": 2.194166
+   },
+   {
+    "text": "Registers",
+    "start": 3.148375,
+    "end": 3.866458
+   },
+   {
+    "text": "memory",
+    "start": 4.1058330000000005,
+    "end": 4.651041
+   },
+   {
+    "text": "and",
+    "start": 4.837208,
+    "end": 4.930291
+   },
+   {
+    "text": "program",
+    "start": 4.943583,
+    "end": 5.395708000000001
+   },
+   {
+    "text": "counters",
+    "start": 5.409041,
+    "end": 5.940957
+   },
+   {
+    "text": "cycle",
+    "start": 6.576375,
+    "end": 6.922124999999999
+   },
+   {
+    "text": "by",
+    "start": 6.935416,
+    "end": 7.0683739999999995
+   },
+   {
+    "text": "cycle",
+    "start": 7.081708,
+    "end": 7.600333
+   },
+   {
+    "text": "as",
+    "start": 7.879583,
+    "end": 7.999249
+   },
+   {
+    "text": "live",
+    "start": 8.012540999999999,
+    "end": 8.331707
+   },
+   {
+    "text": "heatmaps",
+    "start": 8.344999999999999,
+    "end": 9.102958
+   }
+  ]
+ },
+ "s5": {
+  "text": "Here, eight threads sort sixteen numbers in just forty cycles. Synchronized, barrier by barrier.",
+  "duration": 8.76,
+  "words": [
+   {
+    "text": "Here",
+    "start": 0.146291,
+    "end": 0.385666
+   },
+   {
+    "text": "eight",
+    "start": 0.824458,
+    "end": 0.970749
+   },
+   {
+    "text": "threads",
+    "start": 0.984041,
+    "end": 1.449457
+   },
+   {
+    "text": "sort",
+    "start": 1.582458,
+    "end": 1.848416
+   },
+   {
+    "text": "sixteen",
+    "start": 1.861708,
+    "end": 2.380333
+   },
+   {
+    "text": "numbers",
+    "start": 2.393625,
+    "end": 2.898958
+   },
+   {
+    "text": "in",
+    "start": 3.514375,
+    "end": 3.580875
+   },
+   {
+    "text": "just",
+    "start": 3.594166,
+    "end": 3.833541
+   },
+   {
+    "text": "forty",
+    "start": 3.8468329999999997,
+    "end": 4.179291
+   },
+   {
+    "text": "cycles",
+    "start": 4.192583,
+    "end": 4.804291
+   },
+   {
+    "text": "Synchronized",
+    "start": 5.836375,
+    "end": 6.56775
+   },
+   {
+    "text": "barrier",
+    "start": 6.793833,
+    "end": 7.152874000000001
+   },
+   {
+    "text": "by",
+    "start": 7.1661660000000005,
+    "end": 7.325749
+   },
+   {
+    "text": "barrier",
+    "start": 7.339041,
+    "end": 7.897541
+   }
+  ]
+ },
+ "s6": {
+  "text": "Vector add. Parallel reduction. Shared memory sums. Export any run as a GIF, and share what you learn.",
+  "duration": 11.16,
+  "words": [
+   {
+    "text": "Vector",
+    "start": 0.119666,
+    "end": 0.385624
+   },
+   {
+    "text": "add",
+    "start": 0.398916,
+    "end": 0.651582
+   },
+   {
+    "text": "Parallel",
+    "start": 2.341666,
+    "end": 2.767207
+   },
+   {
+    "text": "reduction",
+    "start": 2.7805,
+    "end": 3.312416
+   },
+   {
+    "text": "Shared",
+    "start": 4.550375,
+    "end": 4.763125
+   },
+   {
+    "text": "memory",
+    "start": 4.776458,
+    "end": 5.108916
+   },
+   {
+    "text": "sums",
+    "start": 5.122208,
+    "end": 5.614249
+   },
+   {
+    "text": "Export",
+    "start": 6.560375,
+    "end": 7.025791
+   },
+   {
+    "text": "any",
+    "start": 7.185375,
+    "end": 7.371541
+   },
+   {
+    "text": "run",
+    "start": 7.3848329999999995,
+    "end": 7.6773739999999995
+   },
+   {
+    "text": "as",
+    "start": 7.690708,
+    "end": 7.797083
+   },
+   {
+    "text": "a",
+    "start": 7.810375,
+    "end": 7.863583
+   },
+   {
+    "text": "GIF",
+    "start": 7.876875,
+    "end": 8.302416
+   },
+   {
+    "text": "and",
+    "start": 8.932375,
+    "end": 8.998875
+   },
+   {
+    "text": "share",
+    "start": 9.012166,
+    "end": 9.238249
+   },
+   {
+    "text": "what",
+    "start": 9.251541000000001,
+    "end": 9.357916000000001
+   },
+   {
+    "text": "you",
+    "start": 9.371208000000001,
+    "end": 9.477583000000001
+   },
+   {
+    "text": "learn",
+    "start": 9.490875,
+    "end": 9.810041
+   }
+  ]
+ },
+ "s7": {
+  "text": "No heavy dependencies. One install, one command. That's TinyGPU. See how GPUs really think. Try it today.",
+  "duration": 10.848,
+  "words": [
+   {
+    "text": "No",
+    "start": 0.106375,
+    "end": 0.265958
+   },
+   {
+    "text": "heavy",
+    "start": 0.27925,
+    "end": 0.545208
+   },
+   {
+    "text": "dependencies",
+    "start": 0.5585,
+    "end": 1.369666
+   },
+   {
+    "text": "One",
+    "start": 2.341666,
+    "end": 2.461332
+   },
+   {
+    "text": "install",
+    "start": 2.474666,
+    "end": 2.953374
+   },
+   {
+    "text": "one",
+    "start": 2.979958,
+    "end": 3.166124
+   },
+   {
+    "text": "command",
+    "start": 3.179458,
+    "end": 3.698083
+   },
+   {
+    "text": "That's",
+    "start": 4.663666,
+    "end": 4.876416000000001
+   },
+   {
+    "text": "TinyGPU",
+    "start": 4.88975,
+    "end": 5.873791000000001
+   },
+   {
+    "text": "See",
+    "start": 6.935666,
+    "end": 7.121832
+   },
+   {
+    "text": "how",
+    "start": 7.135166000000001,
+    "end": 7.2814570000000005
+   },
+   {
+    "text": "GPUs",
+    "start": 7.294708000000001,
+    "end": 7.972916000000001
+   },
+   {
+    "text": "really",
+    "start": 7.986208,
+    "end": 8.225583
+   },
+   {
+    "text": "think",
+    "start": 8.238875,
+    "end": 8.717583000000001
+   },
+   {
+    "text": "Try",
+    "start": 9.626375000000001,
+    "end": 9.772666000000001
+   },
+   {
+    "text": "it",
+    "start": 9.785958,
+    "end": 9.852458000000002
+   },
+   {
+    "text": "today",
+    "start": 9.865750000000002,
+    "end": 10.211500000000001
+   }
+  ]
+ }
+}

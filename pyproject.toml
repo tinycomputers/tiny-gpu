@@ -28,6 +28,8 @@ dev = [
 
 [tool.ruff]
 line-length = 88
+# promo/ is a Remotion project; its Python scripts are one-off asset generators.
+extend-exclude = ["promo"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "C", "Q", "B", "A"]
