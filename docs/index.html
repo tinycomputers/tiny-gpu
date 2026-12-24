@@ -387,7 +387,7 @@
                 <p
                   class="text-center text-xs text-slate-400 mt-3 font-medium tracking-wide"
                 >
-                  Visualizing memory hotspots in real-time
+                  Illustration of a memory heatmap
                 </p>
               </div>
             </div>
@@ -435,7 +435,7 @@
               class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"
             >
               Parses <code>.tgpu</code> assembly files. Converts human-readable
-              text into numeric instructions.
+              text into a list of (opcode, operands) tuples.
             </p>
           </div>
 
@@ -455,8 +455,8 @@
             <p
               class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"
             >
-              The heavy lifter. Uses NumPy for vectorized state (Registers,
-              Memory, PC). Handles SIMT logic.
+              The heavy lifter. Keeps all state (Registers, Memory, PC) in NumPy
+              arrays and runs the threads one after another in Python.
             </p>
           </div>
 
@@ -499,12 +499,12 @@
                 id="detail-desc"
                 class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed text-lg"
               >
-                Instead of creating a Python object for every thread (which is
-                slow), TinyGPU uses NumPy for everything. The registers are a
-                single 2D array:
+                Instead of creating a Python object for every thread, TinyGPU
+                keeps all state in NumPy arrays. The registers are a single 2D
+                array:
                 <code
                   >self.registers = np.zeros((num_threads, num_registers))</code
-                >. This mimics the SIMD nature of real hardware.
+                >. Execution is a plain Python loop over the threads.
               </p>
               <ul
                 id="detail-list"
@@ -520,7 +520,7 @@
                 </li>
                 <li class="flex items-center">
                   <i class="fas fa-check-circle text-green-500 mr-3"></i>
-                  Manages the 'Active Mask' for branching
+                  Tracks which threads are still running
                 </li>
               </ul>
             </div>
@@ -653,8 +653,9 @@ Waiting for input...</pre
               id="sim-description"
               class="text-slate-600 dark:text-slate-400 mb-6 text-lg"
             >
-              This interactive demo recreates the report's
-              <strong>Odd-Even Transposition Sort</strong> example.
+              This interactive demo recreates the
+              <strong>Odd-Even Transposition Sort</strong> example in JavaScript.
+              It does not run the Python simulator.
             </p>
             <p
               id="sim-details"
@@ -823,7 +824,7 @@ Waiting for input...</pre
                   <i class="fas fa-layer-group text-xl"></i>
                 </div>
                 <h3 class="text-xl font-bold text-slate-900 dark:text-white">
-                  Vectorized State
+                  State as Arrays
                 </h3>
               </div>
               <button
@@ -840,16 +841,16 @@ Waiting for input...</pre
               class="text-slate-600 dark:text-slate-300 mb-4 font-medium text-lg leading-relaxed"
             >
               The Insight: A GPU is just a state machine. If state is data, it
-              can be vectorized.
+              can be recorded and plotted.
             </p>
             <p
               class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"
             >
-              Instead of looping 512 times in Python (slow), TinyGPU uses NumPy
-              slicing. <code>ADD R0, R1, R2</code> becomes a single array
-              operation: <code>regs[:,0] = regs[:,1] + regs[:,2]</code>. This
-              aligns Python's strengths (C-backed arrays) with the GPU's nature
-              (SIMD).
+              Registers, memory, flags and PCs are NumPy arrays, so a snapshot of
+              the whole machine is one <code>.copy()</code> per array. Execution
+              is not vectorized: <code>ADD R0, R1, R2</code> runs once per thread
+              in a Python loop. That is slow, but easy to read, and it lets every
+              thread follow its own path.
             </p>
           </div>
 
@@ -870,7 +871,7 @@ Waiting for input...</pre
                   <i class="fas fa-code-branch text-xl"></i>
                 </div>
                 <h3 class="text-xl font-bold text-slate-900 dark:text-white">
-                  The Active Mask
+                  Divergence
                 </h3>
               </div>
               <button
@@ -892,10 +893,11 @@ Waiting for input...</pre
             <p
               class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"
             >
-              Real GPUs use an execution mask. In TinyGPU, I implemented
-              <code>self.active</code>, a boolean array. Instructions only
-              update state where <code>active == True</code>. Threads that don't
-              take the branch execute "no-ops" until paths converge.
+              Real GPUs run threads in lockstep and use an execution mask to
+              switch some of them off. TinyGPU is simpler: every thread has its
+              own program counter and follows its own path.
+              <code>self.active</code> only marks threads that have not finished.
+              Threads meet again at a <code>SYNC</code> barrier.
             </p>
           </div>
 
@@ -966,9 +968,10 @@ Waiting for input...</pre
             <p
               class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"
             >
-              I sacrificed raw speed for "Observability". It runs thousands of
-              ops/sec, not billions. But this slowness allows the "Flight
-              Recorder" to capture every single state change for replay.
+              I sacrificed raw speed for "Observability". It is many orders of
+              magnitude slower than a real GPU, but the "Flight Recorder" keeps a
+              snapshot after every step for replay. The chart is an illustration,
+              not a measurement.
             </p>
           </div>
         </div>
@@ -1101,7 +1104,7 @@ Waiting for input...</pre
                 <i
                   class="fas fa-exclamation-triangle text-amber-500 mt-1 mr-2"
                 ></i>
-                Simplified Cache Model
+                No Cache or Timing Model
               </li>
               <li class="flex items-start">
                 <i
@@ -1135,7 +1138,7 @@ Waiting for input...</pre
         </div>
 
         <a
-          href="#"
+          href="https://github.com/tinycomputers/tiny-gpu"
           class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-full font-bold transition-all transform hover:-translate-y-1"
         >
           <i class="fab fa-github text-xl"></i> Check out the Repo
@@ -1203,18 +1206,18 @@ Waiting for input...</pre
         assembler: {
           title: "1. The Assembler",
           desc: "The Assembler bridges the gap between human logic and machine execution. It parses `.tgpu` files, handles label resolution for jumps, and outputs a clean list of instruction tuples.",
-          code: "def assemble(source):\n    # Pass 1: Find Labels\n    # Pass 2: Generate OpCodes\n    instructions = parse_lines(source)\n    return instructions",
+          code: "def assemble(source):\n    # Pass 1: Find Labels\n    # Pass 2: Emit (opcode, operands) tuples\n    instructions = parse_lines(source)\n    return instructions",
           color: "text-blue-600 dark:text-blue-400",
         },
         core: {
           title: "2. The Core (TinyGPU)",
-          desc: "The heart of the simulator. It holds the state matrices: `Registers`, `Memory`, and `Program Counter`. The `step()` function executes one instruction across all active threads simultaneously using NumPy slicing.",
-          code: "class TinyGPU:\n    def __init__(self, threads):\n        # Vectorized State\n        self.registers = np.zeros((threads, 8))\n        self.pc = np.zeros(threads, dtype=int)\n        self.active = np.ones(threads, dtype=bool)",
+          desc: "The heart of the simulator. It holds the state matrices: `Registers`, `Memory`, and `Program Counter`. The `step()` function loops over the threads in Python and runs each one until it branches, reaches a barrier or finishes. A step is not a hardware clock cycle.",
+          code: "class TinyGPU:\n    def __init__(self, threads):\n        # State lives in NumPy arrays\n        self.registers = np.zeros((threads, 8))\n        self.pc = np.zeros(threads, dtype=int)\n        self.active = np.ones(threads, dtype=bool)",
           color: "text-indigo-600 dark:text-indigo-400",
         },
         visualizer: {
           title: "3. The Visualizer",
-          desc: 'A "Flight Recorder" for debugging. It doesn\'t run in real-time. Instead, it captures the state after every cycle and replays it as a Matplotlib animation, allowing you to pause and inspect race conditions.',
+          desc: 'A "Flight Recorder" for debugging. It doesn\'t run in real-time. Instead, it captures the state after every step and replays it as Matplotlib heatmaps or an animated GIF.',
           code: 'def visualize(history):\n    for state in history:\n        render_heatmap(state.memory)\n        render_pc(state.pc)\n    save_gif("debug.gif")',
           color: "text-purple-600 dark:text-purple-400",
         },
@@ -1415,20 +1418,20 @@ Waiting for input...</pre
 
         if (mode === "sort") {
           title.innerHTML =
-            "Recreating <strong>Odd-Even Transposition Sort</strong>.";
+            "Recreating <strong>Odd-Even Transposition Sort</strong> in JavaScript, not the Python simulator.";
           detail.textContent =
             "Adjacent pairs are compared and swapped. Even indices first, then odd indices.";
         } else if (mode === "reduction") {
           title.innerHTML =
-            "Recreating <strong>Parallel Reduction (Sum)</strong>.";
+            "Recreating <strong>Parallel Reduction (Sum)</strong> in JavaScript, not the Python simulator.";
           detail.textContent =
             "Values collapse into the first index. The 'Stride' doubles each step (1, 2, 4, 8...). Active threads halve each step.";
         } else if (mode === "blocksum") {
-          title.innerHTML = "Recreating <strong>Block Shared Sum</strong>.";
+          title.innerHTML = "Recreating <strong>Block Shared Sum</strong> in JavaScript, not the Python simulator.";
           detail.textContent =
             "Simulating reduction within independent blocks of 8. Threads cooperate locally.";
         } else if (mode === "vectoradd") {
-          title.innerHTML = "Recreating <strong>Vector Addition</strong>.";
+          title.innerHTML = "Recreating <strong>Vector Addition</strong> in JavaScript, not the Python simulator.";
           detail.textContent =
             "Splitting memory in half (Vector A & B). Threads add A[i] + B[i] simultaneously.";
         }

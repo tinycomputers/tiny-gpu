@@ -43,7 +43,7 @@ TinyGPU is a **tiny educational GPU simulator** - inspired by [Tiny8](https://gi
 TinyGPU was built as a **learning-first GPU simulator** - simple enough for beginners, but powerful enough to illustrate real GPU execution concepts like threads, synchronization, and divergence.
 
 - ⚡ **Lightweight:**  
-  Zero heavy dependencies - runs entirely in Python with clean, readable code.
+  Runs entirely in Python with clean, readable code. Needs only NumPy, Matplotlib and imageio.
 - 🧩 **Educational:**  
   Demonstrates GPU fundamentals: thread execution, shared memory, branching, and synchronization barriers.
 - 🔁 **Fast feedback loop:**  
@@ -68,7 +68,7 @@ TinyGPU was built as a **learning-first GPU simulator** - simple enough for begi
 
 1. **Install & run locally** - see the [Quickstart](#-quickstart) section below.  
 2. **Explore the examples** - try `vector_add`, `odd_even_sort`, and `reduce_sum` kernels.  
-3. **Visualize execution** - watch registers, memory, and threads evolve in real-time.  
+3. **Visualize execution** - watch registers, memory, and threads evolve step by step.  
 4. **Experiment!** - tweak instruction behavior or add your own to understand how GPUs schedule and synchronize work.
 
 > 🧭 TinyGPU aims to make GPU learning *intuitive, visual, and interactive* - from classroom demos to self-guided exploration.
@@ -78,7 +78,7 @@ TinyGPU was built as a **learning-first GPU simulator** - simple enough for begi
 ## ✨ Highlights
 
 - 🧩 **GPU-like instruction set:**  
-  `SET`, `ADD`, `MUL`, `LD`, `ST`, `JMP`, `BNE`, `BEQ`, `SYNC`, `CSWAP`, `SHLD`, `SHST`.
+  `SET`, `ADD`, `MUL`, `LD`, `ST`, `JMP`, `BEQ`, `BNE`, `CMP`, `BRGT`, `BRLT`, `BRZ`, `SYNC`, `SYNCB`, `CSWAP`, `SHLD`, `SHST`.
 - 🧠 **Per-thread registers & PCs** - each thread executes the same kernel independently.
 - 🧱 **Shared global memory** for inter-thread operations.
 - 🔄 **Synchronization barriers** (`SYNC`) for parallel coordination.
@@ -146,7 +146,7 @@ python -m examples.run_sync_test
 │  └─ workflows/
 │     └─ ci.yml
 ├─ docs/
-│  └─ index.md
+│  └─ index.html
 ├─ examples/
 │  ├─ odd_even_sort_tmp.tgpu
 │  ├─ odd_even_sort.tgpu
@@ -177,9 +177,7 @@ python -m examples.run_sync_test
 │     └─ visualizer.py
 ├─ tests/
 │  ├─ test_assembler.py
-│  ├─ test_gpu_core.py
-│  ├─ test_gpu.py
-│  └─ test_programs.py
+│  └─ test_gpu.py
 ├─ LICENSE
 ├─ pyproject.toml
 ├─ README.md
@@ -208,9 +206,13 @@ TinyGPU uses a **minimal instruction set** designed for clarity and education - 
 | `BNE Ra, Rb, target`        | Branch if not equal. | Jump to `target` if `Ra != Rb`. |
 | `SYNC`                      | *(no operands)* | Synchronization barrier — all threads must reach this point before continuing. |
 | `CSWAP addrA, addrB`        | Compare-and-swap memory values. | If `mem[addrA] > mem[addrB]`, swap them. Used for sorting. |
-| `SHLD addr, Rs`             | Load shared memory into register. | `Rs = shared_mem[addr]` |
+| `SHLD Rd, addr`             | Load shared memory into register. | `Rd = shared_mem[addr]` |
 | `SHST addr, Rs`             | Store register into shared memory. | `shared_mem[addr] = Rs` |
-| `CMP Rd, Ra, Rb` *(optional)* | Compare and set flag or register. | Used internally for extended examples (e.g., prefix-scan). |
+| `CMP Ra, Rb`                | Compare two values. | Sets the thread's flags to greater, less or equal. |
+| `BRGT target`               | Branch if greater. | Jump to `target` if the last `CMP` had `Ra > Rb`. |
+| `BRLT target`               | Branch if less. | Jump to `target` if the last `CMP` had `Ra < Rb`. |
+| `BRZ target`                | Branch if equal. | Jump to `target` if the last `CMP` had `Ra == Rb`. |
+| `SYNCB`                     | *(no operands)* | Block barrier: waits only for the threads of the same block. |
 | `NOP` *(optional)*          | *(no operands)* | No operation; placeholder instruction. |
 
 ---
@@ -220,6 +222,7 @@ TinyGPU uses a **minimal instruction set** designed for clarity and education - 
 - **Registers:**  
   - Each thread has its own register file (`R0`–`R7` or more depending on configuration).  
   - `R7` is automatically initialized to the thread ID (`tid`).
+  - With a grid (`load_kernel` or `set_grid`), `R5` holds the block ID and `R6` the thread's index in its block.
 - **Memory:**  
   - Global memory is shared between all threads.
   - Addresses can be immediate (`16`) or register-based (`R2`).
@@ -229,7 +232,9 @@ TinyGPU uses a **minimal instruction set** designed for clarity and education - 
 - **Synchronization:**  
   - Use `SYNC` when threads must finish a phase before the next (e.g., sorting or reduction).
 - **Execution:**  
-  - Each instruction executes per-thread.
+  - Each instruction executes per-thread, in a Python loop over the threads.
+  - One step (called a "cycle" in the API) runs each thread until it branches, reaches a barrier or finishes. It is not a hardware clock cycle, so do not read step counts as GPU timing.
+  - A program ends when every thread runs past the last instruction. A closing `done: JMP done` also ends it.
   - Threads can branch independently (SIMT divergence is handled via per-thread PCs).
 
 ---
@@ -305,7 +310,7 @@ pytest
 Run linters:
 
 ```bash
-ruff .
+ruff check .
 black --check src/ tests/
 ```
 
