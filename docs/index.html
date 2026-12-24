@@ -587,6 +587,7 @@ class TinyGPU:
             </label>
             <textarea
               id="assembly-prompt"
+              maxlength="1000"
               class="w-full h-48 p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl font-mono text-sm text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none mb-6 outline-none transition-all placeholder-slate-400 dark:placeholder-slate-600"
               placeholder="E.g., Load value from memory address in R1, add 5 to it, and store it back if the value is greater than 10. Include a barrier synchronization."
             ></textarea>
@@ -827,7 +828,7 @@ Waiting for input...</pre
                 </h3>
               </div>
               <button
-                onclick="explainConcept('Vectorization in GPU simulation')"
+                onclick="explainConcept('arrays')"
                 class="text-xs bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-full border border-indigo-200 dark:border-indigo-700/50 transition-colors flex items-center gap-1 font-semibold"
               >
                 <i
@@ -874,7 +875,7 @@ Waiting for input...</pre
                 </h3>
               </div>
               <button
-                onclick="explainConcept('GPU Branch Divergence and Execution Masks')"
+                onclick="explainConcept('divergence')"
                 class="text-xs bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-full border border-indigo-200 dark:border-indigo-700/50 transition-colors flex items-center gap-1 font-semibold"
               >
                 <i
@@ -920,7 +921,7 @@ Waiting for input...</pre
                 </h3>
               </div>
               <button
-                onclick="explainConcept('Barrier Synchronization in Parallel Computing')"
+                onclick="explainConcept('barriers')"
                 class="text-xs bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-full border border-indigo-200 dark:border-indigo-700/50 transition-colors flex items-center gap-1 font-semibold"
               >
                 <i
@@ -1669,45 +1670,24 @@ Waiting for input...</pre
       }
 
       // --- 5. Gemini API Integration via Cloudflare Worker Proxy ---
-      // IMPORTANT: Replace this URL with your Cloudflare Worker URL after deployment
+      // The worker (worker/index.mjs) holds the prompts. The page only names a task.
       const GEMINI_PROXY_URL =
         "https://tinygpu-gemini-proxy.dinethnethusahan.workers.dev";
 
-      async function callGemini(prompt, systemPrompt = "") {
-        let attempts = 0;
-        const maxAttempts = 3;
-        const delays = [1000, 2000, 4000];
-
-        while (attempts < maxAttempts) {
-          try {
-            const response = await fetch(GEMINI_PROXY_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ prompt, systemPrompt }),
-            });
-
-            if (response.status === 429) {
-              throw new Error("Rate limit");
-            }
-
-            if (!response.ok) {
-              const errorData = await response.json();
-              throw new Error(
-                errorData.error || `API Error: ${response.status}`
-              );
-            }
-
-            const data = await response.json();
-            return data.text || "No response generated.";
-          } catch (error) {
-            attempts++;
-            if (attempts >= maxAttempts) {
-              return "Error connecting to AI service. Please try again later.";
-            }
-            await new Promise((resolve) =>
-              setTimeout(resolve, delays[attempts - 1])
-            );
+      async function askAi(task, input) {
+        try {
+          const response = await fetch(GEMINI_PROXY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ task, input }),
+          });
+          if (response.status === 429) {
+            return "Too many requests. Please try again in a minute.";
           }
+          if (!response.ok) throw new Error(`API error: ${response.status}`);
+          return (await response.json()).text;
+        } catch (error) {
+          return "The AI service is not available right now.";
         }
       }
 
@@ -1724,20 +1704,7 @@ Waiting for input...</pre
           loading.classList.remove("hidden");
           output.textContent = "";
 
-          const systemPrompt = `You are an expert on TinyGPU, a custom Python-based GPU simulator. 
-            The ISA includes:
-            - Registers: R0 to R7
-            - Arithmetic: ADD, SUB, MUL, DIV (Format: OP DEST, SRC1, SRC2)
-            - Memory: LD DEST, [ADDR_REG], ST [ADDR_REG], SRC_REG
-            - Control: CMP OP1, OP2 (Sets flags), BEQ LABEL, BNE LABEL, JMP LABEL, SYNC (Barrier)
-            - Comments start with ;
-            
-            Your task is to translate the user's natural language description of a parallel algorithm into hypothetical .tgpu assembly code. 
-            Provide heavily commented code explaining what each part does in the context of SIMT execution. 
-            Keep it educational.`;
-
-          const prompt = `Write a TinyGPU kernel for: ${input}`;
-          const result = await callGemini(prompt, systemPrompt);
+          const result = await askAi("kernel", input);
 
           loading.classList.add("hidden");
           output.textContent = result;
@@ -1753,11 +1720,7 @@ Waiting for input...</pre
         content.innerHTML =
           '<span class="typing-indicator text-indigo-500 dark:text-indigo-400"><span></span><span></span><span></span></span>';
 
-        const systemPrompt =
-          "You are a friendly computer science tutor specializing in GPUs and Parallel Computing. Explain concepts simply, using analogies (like cooking, traffic, or office work) suitable for a beginner. Keep explanations under 4 sentences.";
-        const prompt = `Explain the concept of "${concept}" in the context of the TinyGPU simulator and parallel programming.`;
-
-        const result = await callGemini(prompt, systemPrompt);
+        const result = await askAi("explain", concept);
         content.textContent = result;
       }
 

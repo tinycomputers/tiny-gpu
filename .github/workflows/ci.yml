@@ -55,3 +55,12 @@ jobs:
           echo "Listing repo files:"; ls -la
           echo "Listing tests dir:"; ls -la tests || true
           PYTHONPATH=src pytest tests -v --maxfail=1 --disable-warnings
+
+  worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Test the Gemini proxy
+        run: node --test worker/index.test.mjs
