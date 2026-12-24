@@ -3,7 +3,4 @@ numpy
 matplotlib
 imageio
 ruff
-shutil
-
-
-
+black
