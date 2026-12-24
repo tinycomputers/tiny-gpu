@@ -203,6 +203,10 @@ def op_syncb(gpu, tid):
     gpu.sync_waiting_block[tid] = True
 
 
+def op_nop(gpu, tid):
+    """No operation."""
+
+
 # Instruction set mapping
 INSTRUCTIONS = {
     "SET": op_set,
@@ -222,4 +226,5 @@ INSTRUCTIONS = {
     "SHLD": op_shld,
     "SHST": op_shst,
     "SYNCB": op_syncb,
+    "NOP": op_nop,
 }

@@ -151,8 +151,9 @@ class TinyGPU:
                 func = INSTRUCTIONS.get(instr)
                 before_pc = int(self.pc[tid])
 
-                if func:
-                    func(self, tid, *args)
+                if func is None:
+                    raise ValueError(f"unknown opcode '{instr}' at pc {before_pc}")
+                func(self, tid, *args)
 
                 # if instruction changed PC or thread is waiting, stop
                 if (

@@ -1,3 +1,6 @@
+from .instructions import INSTRUCTIONS
+
+
 def _strip_and_remove_comment(line):
     line = line.strip()
     if not line:
@@ -39,18 +42,21 @@ def assemble_file(path):
     Assembles .tgpu file with label support.
     Returns (program, labels)
     program: list of (instr, args)
+    Raises ValueError, with the line number, for an opcode the core does not implement.
     """
     with open(path, "r") as f:
         lines = f.readlines()
 
     labels = _collect_labels(lines)
     program = []
-    for line in lines:
+    for line_no, line in enumerate(lines, start=1):
         line = _strip_and_remove_comment(line)
         if not line or line.endswith(":"):
             continue
         parts = [p.strip() for p in line.replace(",", " ").split() if p.strip()]
         instr = parts[0].upper()
+        if instr not in INSTRUCTIONS:
+            raise ValueError(f"{path}:{line_no}: unknown opcode '{parts[0]}'")
         args = _parse_args(parts, labels)
         program.append((instr, args))
     return program, labels
