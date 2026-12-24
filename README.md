@@ -226,6 +226,7 @@ TinyGPU uses a **minimal instruction set** designed for clarity and education - 
 - **Labels & Comments:**  
   - Use labels like `loop:` for jumps.
   - Comments start with `;`.
+  - An unknown opcode is an error: the assembler reports the file and line.
 - **Synchronization:**  
   - Use `SYNC` when threads must finish a phase before the next (e.g., sorting or reduction).
 - **Execution:**  
