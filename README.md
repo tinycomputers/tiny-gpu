@@ -1,4 +1,4 @@
-<img src="docs/logo.svg" alt="TinyGPU logo" width="88" height="88" />
+<img src="docs/logo.svg" alt="TinyGPU logo: four threads that split at a branch and join again" width="88" height="88" />
 
 # TinyGPU 🐉⚡  
 

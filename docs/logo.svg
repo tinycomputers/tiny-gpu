@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="TinyGPU"><title>TinyGPU</title><rect width="512" height="512" rx="112" fill="#a6e3d1"/><g transform="translate(99.33 105.35) scale(5.3803)"><path fill="#17292e" d="M12 0H28V14H46V29H28V36A4 4 0 0 0 32 40H34V56H32A20 20 0 0 1 12 36V29H0V14H12ZM38 45H49V56H38Z"/><path fill="#17292e" d="M52 49H59V56H52Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="TinyGPU">
+  <title>TinyGPU: four threads split at a branch and join again</title>
+  <rect width="64" height="64" rx="14" fill="#120d1c"/>
+  <g fill="none" stroke-width="4.8" stroke-linecap="round">
+    <path stroke="#7a5cff" d="M10 19.4H17C22.5 19.4 21.5 13.0 27 13.0H37C42.5 13.0 41.5 19.4 47 19.4H54"/>
+    <path stroke="#d6489a" d="M10 27.8H17C22.5 27.8 21.5 21.4 27 21.4H37C42.5 21.4 41.5 27.8 47 27.8H54"/>
+    <path stroke="#ff7a45" d="M10 36.2H17C22.5 36.2 21.5 42.6 27 42.6H37C42.5 42.6 41.5 36.2 47 36.2H54"/>
+    <path stroke="#ffd24a" d="M10 44.6H17C22.5 44.6 21.5 51.0 27 51.0H37C42.5 51.0 41.5 44.6 47 44.6H54"/>
+  </g>
+</svg>
